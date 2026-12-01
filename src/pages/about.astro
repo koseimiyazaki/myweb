@@ -19,8 +19,8 @@ const now = [
 ];
 
 const reads = [
-  { title: '元ヤフーの「ミスター検索」が、神戸市のCDO補佐官に転身した理由', src: 'Forbes JAPAN', when: '2022年', href: 'https://forbesjapan.com/articles/detail/45041' },
-  { title: '『ミスター検索』宮崎光世さん〜モトヤフインタビュー〜', src: 'note', when: '2023年', href: 'https://note.com/riverv4180/n/n31aad4cb99c4' },
+  { title: '元ヤフーの「ミスター検索」が、神戸市のCDO補佐官に転身した理由', src: 'Forbes JAPAN', by: '文・多名部重則', when: '2022年', href: 'https://forbesjapan.com/articles/detail/45041' },
+  { title: '『ミスター検索』宮崎光世さん〜モトヤフインタビュー〜', src: 'note', by: '聞き手・川村英樹', when: '2023年', href: 'https://note.com/riverv4180/n/n31aad4cb99c4' },
   { title: 'Yahoo!検索の20年 第1回「一度しかない人生だから」と20年前にインターネットを仕事にした男', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161115121817.html' },
   { title: 'Yahoo!検索の20年 第2回「ウェブで人間の知識をすべて体系化すること」を目指したYahoo!カテゴリ', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161117123007.html' },
   { title: 'Yahoo!検索の20年 第3回「検索エンジンがなかった時代」を知らない世代に向けたYahoo!検索', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161125104548.html' },
@@ -153,7 +153,7 @@ const sections: Section[] = [
         <a class="am-item about-read" href={r.href} target="_blank" rel="noopener">
           <span class="am-item__body">
             <span class="am-item__headline">{r.title}</span>
-            <span class="am-item__support">{r.src}・{r.when}</span>
+            <span class="am-item__support">{[r.by, `${r.src}・${r.when}`].filter(Boolean).join("　")}</span>
           </span>
           <span class="am-item__trailing" aria-hidden="true">↗</span>
         </a>
