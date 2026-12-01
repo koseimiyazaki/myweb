@@ -18,12 +18,34 @@ const now = [
   },
 ];
 
+// 書き手ごとにまとめる。bio は書き手の紹介（1〜2文）
 const reads = [
-  { title: '元ヤフーの「ミスター検索」が、神戸市のCDO補佐官に転身した理由', src: 'Forbes JAPAN', by: '文・多名部重則', when: '2022年', href: 'https://forbesjapan.com/articles/detail/45041' },
-  { title: '『ミスター検索』宮崎光世さん〜モトヤフインタビュー〜', src: 'note', by: '聞き手・川村英樹', when: '2023年', href: 'https://note.com/riverv4180/n/n31aad4cb99c4' },
-  { title: 'Yahoo!検索の20年 第1回「一度しかない人生だから」と20年前にインターネットを仕事にした男', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161115121817.html' },
-  { title: 'Yahoo!検索の20年 第2回「ウェブで人間の知識をすべて体系化すること」を目指したYahoo!カテゴリ', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161117123007.html' },
-  { title: 'Yahoo!検索の20年 第3回「検索エンジンがなかった時代」を知らない世代に向けたYahoo!検索', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161125104548.html' },
+  {
+    by: '多名部 重則',
+    role: '文',
+    bio: '一般財団法人神戸観光局 専務理事。Forbes JAPAN のオフィシャルコラムニスト。',
+    items: [
+      { title: '元ヤフーの「ミスター検索」が、神戸市のCDO補佐官に転身した理由', src: 'Forbes JAPAN', when: '2022年', href: 'https://forbesjapan.com/articles/detail/45041' },
+    ],
+  },
+  {
+    by: '川村 英樹',
+    role: '聞き手',
+    bio: 'note で「モトヤフインタビュー」を連載し、ヤフーにいた人たちのその後の話を聞いている。',
+    items: [
+      { title: '『ミスター検索』宮崎光世さん〜モトヤフインタビュー〜', src: 'note', when: '2023年', href: 'https://note.com/riverv4180/n/n31aad4cb99c4' },
+    ],
+  },
+  {
+    by: '宗像 明将',
+    role: '聞き手',
+    bio: '音楽評論家。1998年に『20世紀のムーンライダーズ』でデビューし、『ミュージック・マガジン』『レコード・コレクターズ』などに書いている。',
+    items: [
+      { title: 'Yahoo!検索の20年 第1回「一度しかない人生だから」と20年前にインターネットを仕事にした男', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161115121817.html' },
+      { title: 'Yahoo!検索の20年 第2回「ウェブで人間の知識をすべて体系化すること」を目指したYahoo!カテゴリ', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161117123007.html' },
+      { title: 'Yahoo!検索の20年 第3回「検索エンジンがなかった時代」を知らない世代に向けたYahoo!検索', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161125104548.html' },
+    ],
+  },
 ];
 
 const topics = [
@@ -148,17 +170,23 @@ const sections: Section[] = [
 
   <section class="about-block about-reads">
     <h2 class="about-h2 am-content">読みもの</h2>
-    <div class="am-list">
-      {reads.map((r) => (
-        <a class="am-item about-read" href={r.href} target="_blank" rel="noopener">
-          <span class="am-item__body">
-            <span class="am-item__headline">{r.title}</span>
-            <span class="am-item__support">{[r.by, `${r.src}・${r.when}`].filter(Boolean).join("　")}</span>
-          </span>
-          <span class="am-item__trailing" aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </div>
+    {reads.map((w) => (
+      <div class="about-writer">
+        <p class="am-content about-writer__name"><span class="about-writer__role">{w.role}</span>{w.by}</p>
+        <p class="am-content about-writer__bio">{w.bio}</p>
+        <div class="am-list">
+          {w.items.map((r) => (
+            <a class="am-item about-read" href={r.href} target="_blank" rel="noopener">
+              <span class="am-item__body">
+                <span class="am-item__headline">{r.title}</span>
+                <span class="am-item__support">{r.src}・{r.when}</span>
+              </span>
+              <span class="am-item__trailing" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
     <p class="am-content about-elsewhere">経歴の詳細は <a href="https://www.linkedin.com/in/kosei/" target="_blank" rel="noopener">LinkedIn</a> にもあります。</p>
   </section>
 
@@ -228,6 +256,12 @@ const sections: Section[] = [
   .about-read:hover { background: var(--surface-container-low, rgba(0,0,0,.04)); }
   .about-read .am-item__body { min-width: 0; }
   .about-read .am-item__headline { white-space: normal; overflow: visible; text-overflow: clip; }
+  .about-writer { margin-top: var(--space-4); }
+  .about-writer p { margin: 0; }
+  .about-writer__name { font-size: 16px; font-weight: 700; }
+  .about-writer__role { margin-right: var(--space-2); font-size: 13px; font-weight: 400; color: var(--on-surface-variant); }
+  .about-writer__bio { margin-top: var(--space-1) !important; font-size: 14px; line-height: 1.7; color: var(--on-surface-variant); max-width: 40em; }
+  .about-writer .am-list { padding-top: var(--space-1); padding-bottom: 0; }
   .about-elsewhere { margin: var(--space-2) 0 0; font-size: 14px; color: var(--on-surface-variant); }
   .about-elsewhere a { color: inherit; }
   .about-topics .am-chip { cursor: default; }
