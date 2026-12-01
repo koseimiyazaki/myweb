@@ -11,6 +11,13 @@ const picks = [
   { site: '暦本純一', when: '1998年10月', quote: '小さなCCDカメラにこめられた夢をもっと深く知ることができるだろう。', href: 'https://web.archive.org/web/20040617234308/http://dir.yahoo.co.jp:80/picks/981012.html' },
 ];
 
+// 数字で見る経歴。big が大きな数字、cap が説明
+const figures = [
+  { big: '1997', unit: 'No.36', cap: 'ヤフーに36番目の社員として入社' },
+  { big: '100,000', unit: 'sites', cap: 'サーファーとして、人の目で見たサイト' },
+  { big: '5 billion', unit: 'pages', cap: 'ウェブ検索 YST で向き合ったウェブページ' },
+];
+
 const now = [
   {
     where: '役所の中で',
@@ -161,8 +168,16 @@ const sections: Section[] = [
   <div class="am-content about-lead">
     <p class="about-name">{site.name}<span class="about-name__en">{site.nameEn}</span></p>
     <p class="about-hook">ウェブを人の手で分類する仕事から、<br />はじめました。</p>
+    <dl class="about-figs">
+      {figures.map((f) => (
+        <div class="about-fig">
+          <dt><span class="about-fig__big">{f.big}</span><span class="about-fig__unit">{f.unit}</span></dt>
+          <dd>{f.cap}</dd>
+        </div>
+      ))}
+    </dl>
     <div class="am-prose am-reading am-measure">
-      <p>1997年、36番目の社員としてヤフーに入り、最初の仕事は「サーファー」でした。ウェブサイトを一つずつ見て、カテゴリに分けていく。当時はまだ名前のなかった仕事で、サーファーとしての名前は「パンダマン」でした。平日に100ほどのサイトを見る日々が、何年も続きました。良いものも、そうでないものも、とにかくたくさんの量と質に触れた時間です。</p>
+      <p>ヤフーでの最初の仕事は「サーファー」でした。ウェブサイトを一つずつ見て、カテゴリに分けていく。当時はまだ名前のなかった仕事で、サーファーとしての名前は「パンダマン」でした。平日に100ほどのサイトを見る日々が、何年も続きました。良いものも、そうでないものも、とにかくたくさんの量と質に触れた時間です。</p>
       <p>そこから24年、検索の企画と、検索結果のよしあしを測って直す仕事を続けました。社内では「Mr.検索」と呼ばれていたこともあります。</p>
       <p>そのあいだ、ずっと気になっている問いがあります。</p>
     </div>
@@ -282,6 +297,11 @@ const sections: Section[] = [
   .about-name__en { margin-left: var(--space-2); }
   .about-hook { margin-top: var(--space-4) !important; font-size: clamp(24px, 4.4vw, 34px); font-weight: 700; line-height: 1.45; letter-spacing: 0.01em; }
   .about-lead .am-prose { margin-top: var(--space-6); }
+  .about-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); max-width: 860px; margin: var(--space-6) 0 0; padding: var(--space-6) 0; border-top: 1px solid var(--outline-variant); border-bottom: 1px solid var(--outline-variant); }
+  .about-fig dt { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+  .about-fig__big { font-size: clamp(32px, 5vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .about-fig__unit { font-size: 16px; font-weight: 600; color: var(--on-surface-variant); }
+  .about-fig dd { margin: var(--space-2) 0 0; font-size: 14px; line-height: 1.6; color: var(--on-surface-variant); }
   .about-lead .am-prose p + p { margin-top: var(--space-3); }
   .about-question {
     margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4);
