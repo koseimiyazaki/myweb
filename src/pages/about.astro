@@ -18,6 +18,14 @@ const now = [
   },
 ];
 
+const reads = [
+  { title: '元ヤフーの「ミスター検索」が、神戸市のCDO補佐官に転身した理由', src: 'Forbes JAPAN', when: '2022年', href: 'https://forbesjapan.com/articles/detail/45041' },
+  { title: '『ミスター検索』宮崎光世さん〜モトヤフインタビュー〜', src: 'note', when: '2023年', href: 'https://note.com/riverv4180/n/n31aad4cb99c4' },
+  { title: 'Yahoo!検索の20年 第1回「一度しかない人生だから」と20年前にインターネットを仕事にした男', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161115121817.html' },
+  { title: 'Yahoo!検索の20年 第2回「ウェブで人間の知識をすべて体系化すること」を目指したYahoo!カテゴリ', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161117123007.html' },
+  { title: 'Yahoo!検索の20年 第3回「検索エンジンがなかった時代」を知らない世代に向けたYahoo!検索', src: 'Yahoo!検索ガイド', when: '2016年', href: 'https://promo-search.yahoo.co.jp/news/service/20161125104548.html' },
+];
+
 const topics = [
   'AIを組織にどう入れるか',
   '検索の24年から見えること',
@@ -115,7 +123,7 @@ const sections: Section[] = [
     <p class="about-name">{site.name}<span class="about-name__en">{site.nameEn}</span></p>
     <p class="about-hook">ウェブを人の手で分類する仕事から、<br />はじめました。</p>
     <div class="am-prose am-reading am-measure">
-      <p>1997年、ヤフーに入って最初の仕事は「サーファー」でした。ウェブサイトを一つずつ見て、カテゴリに分けていく。当時はまだ名前のなかった仕事です。そこから24年、検索の企画と、検索結果のよしあしを測って直す仕事を続けました。</p>
+      <p>1997年、36番目の社員としてヤフーに入り、最初の仕事は「サーファー」でした。ウェブサイトを一つずつ見て、カテゴリに分けていく。当時はまだ名前のなかった仕事です。そこから24年、検索の企画と、検索結果のよしあしを測って直す仕事を続けました。社内では「Mr.検索」と呼ばれていたこともあります。</p>
       <p>そのあいだ、ずっと気になっている問いがあります。</p>
     </div>
     <blockquote class="about-question">{site.question}</blockquote>
@@ -137,10 +145,22 @@ const sections: Section[] = [
     </div>
   </section>
 
-  <figure class="am-content about-figure">
-    <img src="/about-regional-dx.jpg" alt="地域のデータをもとに話し合う場" width="1024" height="768" loading="lazy" />
-    <figcaption>地域DX</figcaption>
-  </figure>
+
+  <section class="about-block about-reads">
+    <h2 class="about-h2 am-content">読みもの</h2>
+    <div class="am-list">
+      {reads.map((r) => (
+        <a class="am-item about-read" href={r.href} target="_blank" rel="noopener">
+          <span class="am-item__body">
+            <span class="am-item__headline">{r.title}</span>
+            <span class="am-item__support">{r.src}・{r.when}</span>
+          </span>
+          <span class="am-item__trailing" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+    <p class="am-content about-elsewhere">経歴の詳細は <a href="https://www.linkedin.com/in/kosei/" target="_blank" rel="noopener">LinkedIn</a> にもあります。</p>
+  </section>
 
   <section class="am-content about-block">
     <h2 class="about-h2">わりと得意なこと</h2>
@@ -202,9 +222,14 @@ const sections: Section[] = [
   .about-now__card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5, 20px); }
   .about-now__text { margin: 0; font-size: 15px; line-height: 1.8; color: var(--on-surface-variant); }
   .about-now__link { align-self: flex-start; margin-top: auto; margin-left: calc(-1 * var(--space-3)); }
-  .about-figure { margin: var(--space-8) 0 0; }
-  .about-figure img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: var(--radius-md); }
-  .about-figure figcaption { margin-top: var(--space-2); font-size: 14px; color: var(--on-surface-variant); }
+  .about-reads { max-width: 800px; }
+  .about-reads .about-h2 { margin-bottom: var(--space-2); }
+  .about-read { color: inherit; text-decoration: none; padding-left: var(--about-pad); padding-right: var(--about-pad); border-radius: var(--radius-md); }
+  .about-read:hover { background: var(--surface-container-low, rgba(0,0,0,.04)); }
+  .about-read .am-item__body { min-width: 0; }
+  .about-read .am-item__headline { white-space: normal; overflow: visible; text-overflow: clip; }
+  .about-elsewhere { margin: var(--space-2) 0 0; font-size: 14px; color: var(--on-surface-variant); }
+  .about-elsewhere a { color: inherit; }
   .about-topics .am-chip { cursor: default; }
   .about-cta { margin-top: var(--space-6); }
   .about-more { margin-top: var(--space-8); }
