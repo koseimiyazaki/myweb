@@ -12,11 +12,9 @@ const timeline = [
 
 // パンダマンとして書いた「今週のオススメ」から。quote は本人の原稿の一節、href は Internet Archive の当時のページ
 const picks = [
-  { site: 'PopCorn', when: '1998年2月', quote: '「ネット上には無駄な情報が氾濫している」といわれるのも、まだまだ「無駄な情報」が足りないから、そしてリンクが死んでいるからなのだ。', href: 'https://web.archive.org/web/19980210174852/http://www.yahoo.co.jp:80/picks/' },
-  { site: 'ODIN', when: '1998年2月', quote: 'ロボット型検索エンジンの草分け、ODINが昨年末からこの1月にかけてバージョンアップした。', href: 'https://web.archive.org/web/19981202065531/http://www.yahoo.co.jp:80/picks/980202.html' },
-  { site: '国際宇宙ステーション搭乗「宇宙飛行士」募集', when: '1998年4月', quote: '実は私、この試験を受けようと思っている。もちろん、会社には秘密だ。', href: 'https://web.archive.org/web/20030724114013/http://dir.yahoo.co.jp:80/picks/980413.html' },
-  { site: 'ほぼ日刊イトイ新聞', when: '1998年6月', quote: '本当はウェッブで一番面白いコンテンツってここなんだよね。', href: 'https://web.archive.org/web/20020808085123/http://www.yahoo.co.jp:80/picks/980615.html' },
-  { site: '暦本純一', when: '1998年10月', quote: '小さなCCDカメラにこめられた夢をもっと深く知ることができるだろう。', href: 'https://web.archive.org/web/20040617234308/http://dir.yahoo.co.jp:80/picks/981012.html' },
+  { site: 'ODIN', when: '1998年2月', quote: 'ロボット型検索エンジンの草分け、ODINが昨年末からこの1月にかけてバージョンアップした。', href: 'https://web.archive.org/web/19981202065531/http://www.yahoo.co.jp:80/picks/980202.html', label: '当時のページ ↗' },
+  { site: 'PopCorn', when: '1998年2月', quote: '「ネット上には無駄な情報が氾濫している」といわれるのも、まだまだ「無駄な情報」が足りないから、そしてリンクが死んでいるからなのだ。', href: 'https://web.archive.org/web/19980210174852/http://www.yahoo.co.jp:80/picks/', label: '当時のページ ↗' },
+  { site: '有珠火山関連情報', when: '2000年5月', quote: '科学は万能の道具ではなく生身の人間の苦闘なのだ。', href: '/pandaman/#y2000', label: '全文を読む →' },
 ];
 
 const now = [
@@ -197,15 +195,15 @@ const sections: Section[] = [
   <section class="am-content about-block">
     <h2 class="about-h2">パンダマンの「今週のオススメ」</h2>
     <div class="am-prose am-reading am-measure">
-      <p>サーファー時代には、毎週月曜に更新するサイト紹介「今週のオススメ」も書いていました（1997〜2000年）。そのうちのいくつかです。</p>
+      <p>サーファー時代には、毎週月曜に更新するサイト紹介「今週のオススメ」も書いていました（1997〜2000年）。そのうちの3本です。</p>
     </div>
     <div class="about-picks">
       {picks.map((k) => (
-        <a class="am-card am-card--outlined about-pick" href={k.href} target="_blank" rel="noopener">
+        <a class="am-card am-card--outlined about-pick" href={k.href} target={k.href.startsWith('http') ? '_blank' : undefined} rel={k.href.startsWith('http') ? 'noopener' : undefined}>
           <span class="about-pick__meta">{k.when}</span>
           <span class="about-pick__site">{k.site}</span>
           <span class="about-pick__quote">{k.quote}</span>
-          <span class="about-pick__link">当時のページ ↗</span>
+          <span class="about-pick__link">{k.label}</span>
         </a>
       ))}
     </div>

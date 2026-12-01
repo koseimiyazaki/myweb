@@ -8,6 +8,7 @@ const years = [...new Set(picks.map((p) => p.year))];
   <h1 class="am-page-title">パンダマンの「今週のオススメ」</h1>
   <div class="am-content pm-lead">
     <p>Yahoo! JAPANのサーファーとして、毎週月曜に更新するサイト紹介「今週のオススメ」を書いていました。はじめの数か月は「Miya」、そのあとは「パンダマン」の名前です。1997年から2000年までの{picks.length}本を、当時の原稿のまま載せています。</p>
+    <p>Yahoo! JAPAN「今週のオススメ」（1997〜2000年）に掲載した原稿です。</p>
     <p>紹介しているサイトの多くは、もうありません。当時のページが Internet Archive に残っているものには、リンクを添えました。</p>
     <nav class="pm-years" aria-label="年">
       {years.map((y) => <a href={`#y${y}`}>{y}</a>)}
