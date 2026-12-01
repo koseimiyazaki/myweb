@@ -1,0 +1,56 @@
+---
+import Material from '../layouts/Material.astro';
+import { picks } from '../data/pandaman';
+
+const years = [...new Set(picks.map((p) => p.year))];
+---
+<Material title="パンダマンの「今週のオススメ」" description="Yahoo! JAPANのサーファー、パンダマンが書いたサイト紹介「今週のオススメ」全原稿（1997〜2000年）。">
+  <h1 class="am-page-title">パンダマンの「今週のオススメ」</h1>
+  <div class="am-content pm-lead">
+    <p>Yahoo! JAPANのサーファーとして、毎週月曜に更新するサイト紹介「今週のオススメ」を書いていました。はじめの数か月は「Miya」、そのあとは「パンダマン」の名前です。1997年から2000年までの{picks.length}本を、当時の原稿のまま載せています。</p>
+    <p>紹介しているサイトの多くは、もうありません。当時のページが Internet Archive に残っているものには、リンクを添えました。</p>
+    <nav class="pm-years" aria-label="年">
+      {years.map((y) => <a href={`#y${y}`}>{y}</a>)}
+    </nav>
+  </div>
+
+  {years.map((y) => (
+    <section class="am-content pm-year" id={`y${y}`}>
+      <h2 class="pm-year__title">{y}</h2>
+      {picks.filter((p) => p.year === y).map((p) => (
+        <article class="pm-pick">
+          <p class="pm-pick__meta">{p.date}{p.cat && <span class="pm-pick__cat">{p.cat}</span>}</p>
+          {p.preface && <p class="pm-pick__preface">{p.preface}</p>}
+          <h3 class="pm-pick__site">{p.site}</h3>
+          <p class="pm-pick__text">{p.text}<span class="pm-pick__sign">（{p.sign}）</span></p>
+          {p.archive && <a class="pm-pick__link" href={p.archive} target="_blank" rel="noopener">当時のページ ↗</a>}
+        </article>
+      ))}
+    </section>
+  ))}
+
+  <div class="am-content pm-back">
+    <a class="am-btn am-btn--text" href="/about/">← about にもどる</a>
+  </div>
+</Material>
+
+<style is:global>
+  .site-main { word-break: auto-phrase; line-break: strict; }
+  .pm-year__title, .pm-pick__site, .am-page-title { text-wrap: balance; }
+  .pm-lead p { margin: 0 0 var(--space-3); max-width: 40em; line-height: 1.8; }
+  .pm-years { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+  .pm-years a { padding: 4px 14px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--outline-variant); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .pm-year { margin-top: var(--space-8); }
+  .pm-year__title { margin: 0 0 var(--space-2); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pm-pick { max-width: 40em; padding: var(--space-6) 0; border-top: 1px solid var(--outline-variant); }
+  .pm-pick p { margin: 0; }
+  .pm-pick__meta { font-size: 13px; color: var(--on-surface-variant); }
+  .pm-pick__cat { margin-left: var(--space-3); }
+  .pm-pick__cat::before { content: '関連カテゴリ：'; }
+  .pm-pick__preface { margin-top: var(--space-3) !important; padding: var(--space-3) var(--space-4); background: var(--surface-container-low, rgba(0,0,0,.03)); border-radius: var(--radius-md); font-size: 14px; line-height: 1.8; color: var(--on-surface-variant); }
+  .pm-pick__site { margin: var(--space-3) 0 0; font-size: 18px; font-weight: 700; line-height: 1.5; }
+  .pm-pick__text { margin-top: var(--space-2) !important; font-size: 15px; line-height: 1.9; }
+  .pm-pick__sign { white-space: nowrap; color: var(--on-surface-variant); }
+  .pm-pick__link { display: inline-block; margin-top: var(--space-2); font-size: 13px; color: var(--on-surface-variant); }
+  .pm-back { margin-top: var(--space-8); }
+</style>

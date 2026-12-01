@@ -1,6 +1,7 @@
 ---
 import Material from '../layouts/Material.astro';
 import { site } from '../data/site';
+import { picks as allPicks } from '../data/pandaman';
 
 // タイムライン。本当に主なものだけ。big/unit が数字
 const timeline = [
@@ -196,7 +197,7 @@ const sections: Section[] = [
   <section class="am-content about-block">
     <h2 class="about-h2">パンダマンの「今週のオススメ」</h2>
     <div class="am-prose am-reading am-measure">
-      <p>サーファー時代には、毎週月曜に更新するサイト紹介「今週のオススメ」も書いていました（1997〜2000年）。いくつかは、いまも当時のページで読めます。</p>
+      <p>サーファー時代には、毎週月曜に更新するサイト紹介「今週のオススメ」も書いていました（1997〜2000年）。そのうちのいくつかです。</p>
     </div>
     <div class="about-picks">
       {picks.map((k) => (
@@ -208,6 +209,7 @@ const sections: Section[] = [
         </a>
       ))}
     </div>
+    <a class="am-btn am-btn--tonal about-picks__all" href="/pandaman/">全{allPicks.length}本を読む →</a>
   </section>
 
   <section class="am-content about-block">
@@ -301,6 +303,7 @@ const sections: Section[] = [
   .about-pick__meta { font-size: 13px; color: var(--on-surface-variant); }
   .about-pick__site { font-size: 16px; font-weight: 700; }
   .about-pick__quote { padding-left: var(--space-3); border-left: 2px solid var(--outline-variant); font-size: 14px; line-height: 1.8; color: var(--on-surface-variant); }
+  .about-picks__all { margin-top: var(--space-4); }
   .about-pick__link { margin-top: auto; padding-top: var(--space-2); font-size: 13px; color: var(--on-surface-variant); }
 
   /* 書き手のクローズアップ */
