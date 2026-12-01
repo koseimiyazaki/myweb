@@ -173,6 +173,15 @@ const sections: Section[] = [
   </div>
 
   <section class="am-content about-block">
+    <h2 class="about-h2">情報の断片</h2>
+    <div class="about-frags">
+      <figure><img src="/about/card-surfer.jpg" alt="Yahoo! JAPANの名刺。肩書きは surfer" width="720" height="1180" loading="lazy" /><figcaption>サーファー時代の名刺。肩書きは surfer</figcaption></figure>
+      <figure><img src="/about/card-pm.jpg" alt="Yahoo! JAPANの名刺。肩書きは Search Project Product Manager" width="720" height="1180" loading="lazy" /><figcaption>検索のプロダクトマネージャー時代の名刺</figcaption></figure>
+      <figure><img src="/about/badge.jpg" alt="ヤフー株式会社の社員証。社員番号は1000036" width="720" height="960" loading="lazy" /><figcaption>社員証。番号は 1000036</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="am-content about-block">
     <h2 class="about-h2">いま、やっていること</h2>
     <div class="about-now">
       {now.map((n) => (
@@ -285,6 +294,11 @@ const sections: Section[] = [
   .about-now__card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5, 20px); }
   .about-now__text { margin: 0; font-size: 15px; line-height: 1.8; color: var(--on-surface-variant); }
   .about-now__link { align-self: flex-start; margin-top: auto; margin-left: calc(-1 * var(--space-3)); }
+  .about-frags { display: grid; gap: var(--space-4); grid-template-columns: repeat(3, minmax(0, 220px)); align-items: start; }
+  @media (max-width: 599px) { .about-frags { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); } }
+  .about-frags figure { margin: 0; }
+  .about-frags img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .about-frags figcaption { margin-top: var(--space-2); font-size: 13px; line-height: 1.6; color: var(--on-surface-variant); }
   .about-picks { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); max-width: 1000px; margin-top: var(--space-4); }
   .about-pick { display: flex; flex-direction: column; gap: var(--space-2); padding: 20px; color: inherit; text-decoration: none; }
   .about-pick:hover { background: var(--surface-container-low, rgba(0,0,0,.04)); }
