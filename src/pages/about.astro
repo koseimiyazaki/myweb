@@ -2,46 +2,97 @@
 import Material from '../layouts/Material.astro';
 import { site } from '../data/site';
 
-const sections = [
+// 1行 = 1項目。head が見出し、sub が補足、when が右端の年。
+type Item = { head: string; sub?: string; when?: string };
+type Section = { heading: string; note?: string; items: Item[] };
+
+const sections: Section[] = [
   {
-    heading: '自治体',
+    heading: '自治体の補佐官',
+    note: '組織の内側に入り、職員の育成や組織の変え方を一緒に考える立場です。',
     items: [
-      { head: '神戸市 CDO補佐官', sub: '2021年〜' },
-      { head: '宝塚市 CXO補佐官', sub: '2022年〜' },
-      { head: '福山市 政策形成推進官', sub: '2026年〜' },
-      { head: '小野市 DXアドバイザー', sub: '2023年〜' },
-      { head: '加古川市 スマートシティ推進アドバイザー', sub: '2024年〜' },
+      {
+        head: '神戸市 CDO補佐官',
+        sub: '伴走した取り組みが、地方公共団体における統計データ利活用表彰で総務大臣賞（2022）・特別賞（2023）',
+        when: '2021年〜',
+      },
+      {
+        head: '宝塚市 CXO補佐官',
+        sub: '伴走した「ビジネススキルアップゼミ」が、日本DX大賞2025 ポスターセッション優秀賞',
+        when: '2022年〜',
+      },
+      { head: '福山市 政策形成推進官', when: '2026年〜' },
+    ],
+  },
+  {
+    heading: '自治体のアドバイザー',
+    items: [
+      { head: '小野市 DXアドバイザー', when: '2023年〜' },
+      { head: '加古川市 スマートシティ推進アドバイザー', when: '2024年〜' },
     ],
   },
   {
     heading: '担当科目',
+    note: 'AIを道具として使いこなし、学生が自分で手を動かしながら学ぶ形で設計しています。',
     items: [
       { head: 'ICTデータ活用入門', sub: '数理・データサイエンス・AI教育プログラム（リテラシーレベル）認定科目' },
       { head: 'AI・データサイエンス活用論', sub: '2024年度 兵庫大学グッド・プラクティス賞' },
       { head: 'データ可視化', sub: '2024年度 兵庫大学グッド・プラクティス賞' },
-      { head: 'データ活用演習 I・II', sub: '' },
+      { head: 'データ活用演習 I・II', sub: 'シティプロモーションなどを題材に、短い周期で試して直す演習' },
+      { head: 'プロジェクト演習', sub: '地域の高齢者向けスマホ教室など、学外に出る実践' },
+    ],
+  },
+  {
+    heading: '最近の登壇・研修',
+    items: [
+      { head: '神戸市 市民フォーラム「もっと話そう『AI』のこと」第1回 パネリスト', when: '2026年' },
+      { head: '神戸市 局長・部長対象 DXマインドセット研修', when: '2026年' },
+      { head: '兵庫県立北条高校 STEAM探究科「STEAM Expression」', when: '2026年' },
+      { head: '「問いがつくる未来」避難所ワークショップ', sub: 'ありがとうのプロフェッショナルのための', when: '2026年' },
+    ],
+  },
+  {
+    heading: '研究・国際',
+    items: [
+      { head: 'GPAI「仕事の未来」日本チーム Subject Matter Expert', sub: '2022・2023・2024年の調査報告書', when: '2022〜2024年' },
+      { head: '「AIと法務の仕事の未来」NBL no.1246（共著）', when: '2023年' },
+      { head: 'CityScouter（UbiComp/ISWC Adjunct、共著）', when: '2023年' },
+      { head: '「Yahoo! Search Technology（YST）と検索分野におけるYahoo! JAPANの戦略」情報処理 46(9)', when: '2005年' },
+      { head: '検索に関する特許（コンテンツ検索装置、検索サーバ ほか）' },
     ],
   },
   {
     heading: '経歴',
     items: [
-      { head: '兵庫大学 現代ビジネス学部 教授、学部長補佐', sub: '2021年〜' },
-      { head: 'ヤフー 公共領域データソリューション プロジェクトマネージャー', sub: '2017〜2021年' },
-      { head: 'ヤフー 検索品質の評価・改善部門の責任者', sub: '2012〜2017年' },
-      { head: 'ヤフー 検索プロダクトマネージャー、YST担当', sub: '2004〜2012年' },
-      { head: 'ヤフー サーファー、ディレクトリ検索のプロダクトリード', sub: '1997〜2004年' },
-      { head: 'Code for Japan コーポレートフェロー', sub: '2015〜2018年' },
-      { head: '東京大学 理学部（地理）卒業', sub: '' },
+      { head: '兵庫大学 現代ビジネス学部 教授、学部長補佐', when: '2021年〜' },
+      { head: 'ヤフー 公共領域データソリューション プロジェクトマネージャー', sub: '検索ログ・位置情報データを小売・観光・交通に活かす', when: '2017〜2021年' },
+      { head: 'ヤフー 検索品質の評価・改善部門の責任者', sub: '約70名の組織を統括', when: '2012〜2017年' },
+      { head: 'Code for Japan コーポレートフェロー', sub: '神戸市の委託でシリコンバレー派遣プログラムを企画・実施', when: '2015〜2018年' },
+      { head: 'ヤフー 検索プロダクトマネージャー、YST担当', sub: 'ウェブ検索・検索連動型広告への移行、検索の全プロダクトを統括', when: '2004〜2012年' },
+      { head: '東京大学 非常勤講師', when: '2007・2008年' },
+      { head: '早稲田大学 非常勤講師', when: '2006年' },
+      { head: 'ヤフー サーファー、ディレクトリ検索のプロダクトリード', sub: 'ウェブを人の手で見て分類する、当時まだなかった仕事', when: '1997〜2004年' },
+    ],
+  },
+  {
+    heading: '学歴・所属学会',
+    items: [
+      { head: '東京大学 理学部（地理）卒業', sub: '学士（理学）', when: '1994年' },
+      { head: '日本地域創生学会、情報処理学会、日本実務教育学会' },
     ],
   },
 ];
 ---
-<Material title="about">
+<Material title="about" description={`${site.name}（${site.affiliation}）のプロフィール。`}>
   <h1 class="am-page-title">about</h1>
-  <div class="am-content">
+  <div class="am-content about-lead">
+    <p class="about-name">{site.name}<span class="about-name__en">{site.nameEn}</span></p>
+    <p class="about-aff">{site.affiliation}</p>
+    <blockquote class="about-question">{site.question}</blockquote>
     <div class="am-prose am-reading am-measure">
-      <p>{site.name}（{site.nameEn}）。{site.affiliation}。</p>
-      <p>ヤフーで24年、ウェブ検索の企画と検索品質の評価・改善に携わりました。いまは自治体の行政、大学の教育、AIの導入の現場で、組織づくり・人づくりと技術の導入を組み合わせた組織変革に取り組んでいます。</p>
+      <p>ヤフーで24年、ウェブ検索に携わりました。ウェブを人の手で分類する「サーファー」から始まり、検索プロダクトのマネージャー、約70名の検索品質部門の責任者を務めました。</p>
+      <p>2021年からは、自治体と大学に場所を移して同じ問いを追っています。自治体では補佐官として組織の内側に入り、大学ではデータとAIを使いこなす授業をつくっています。</p>
+      <p>専門は、組織づくり・人づくりと、技術の理解・導入を組み合わせた組織変革です。データを分析する専門家ではなく、技術が組織に根づくための人と仕組みを整える側に立っています。</p>
     </div>
   </div>
 
@@ -51,8 +102,9 @@ const sections = [
   </figure>
 
   {sections.map((s) => (
-    <section>
+    <section class="about-sec">
       <h2 class="am-list-header">{s.heading}</h2>
+      {s.note && <p class="about-note">{s.note}</p>}
       <div class="am-list">
         {s.items.map((it) => (
           <div class="am-item">
@@ -60,19 +112,47 @@ const sections = [
               <span class="am-item__headline">{it.head}</span>
               {it.sub && <span class="am-item__support">{it.sub}</span>}
             </span>
+            {it.when && <span class="am-item__trailing about-when">{it.when}</span>}
           </div>
         ))}
       </div>
     </section>
   ))}
 
-  <div class="am-content" style="margin-top: var(--space-6)">
-    <a class="am-btn am-btn--outlined" href="/contact/">研修・講演のご相談</a>
+  <div class="am-content about-cta">
+    <p>研修・講演・ワークショップのご相談を受け付けています。</p>
+    <a class="am-btn am-btn--outlined" href="/contact/">ご相談はこちら</a>
   </div>
 </Material>
 
 <style is:global>
+  /* 日本語を文節の途中で折り返さない（対応ブラウザのみ。非対応でも通常の折り返しになる） */
+  .site-main { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+  .about-lead p { margin: 0; }
+  .about-name { font-size: 28px; font-weight: 700; line-height: 1.4; }
+  .about-name__en { margin-left: var(--space-3); font-size: 16px; font-weight: 400; color: var(--on-surface-variant); }
+  .about-aff { margin-top: var(--space-1) !important; color: var(--on-surface-variant); }
+  .about-question {
+    margin: var(--space-6) 0;
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--primary);
+    background: var(--surface-container-low, transparent);
+    font-size: 18px; font-weight: 600; line-height: 1.7;
+    max-width: 40em;
+  }
+  .about-lead .am-prose p + p { margin-top: var(--space-3); }
   .about-figure { margin: var(--space-6) 0 0; }
   .about-figure img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: var(--radius-md); }
   .about-figure figcaption { margin-top: var(--space-2); font-size: 14px; color: var(--on-surface-variant); }
+  .about-sec { max-width: 800px; }
+  .about-sec .am-item__body { min-width: 0; }
+  .about-sec .am-item__headline, .about-sec .am-item__support { white-space: normal; overflow: visible; text-overflow: clip; }
+  .about-sec .am-list-header, .about-sec .am-item, .about-note { padding-left: var(--about-pad); padding-right: var(--about-pad); }
+  .site-main { --about-pad: var(--space-4); }
+  @media (min-width: 600px) { .site-main { --about-pad: var(--space-6); } }
+  .about-sec .am-list-header { font-size: 15px; font-weight: 700; color: var(--on-surface); }
+  .about-note { margin: 0 0 var(--space-2); font-size: 14px; color: var(--on-surface-variant); }
+  .about-when { white-space: nowrap; font-size: 14px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+  .about-cta { margin-top: var(--space-8); }
+  .about-cta p { margin: 0 0 var(--space-3); }
 </style>
