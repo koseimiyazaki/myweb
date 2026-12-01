@@ -2,6 +2,31 @@
 import Material from '../layouts/Material.astro';
 import { site } from '../data/site';
 
+const now = [
+  {
+    where: '役所の中で',
+    text: '神戸市・宝塚市・福山市で補佐官をしています。技術を入れる前に、誰がどう動くのかを職員と一緒に考えるのが仕事です。宝塚市では、若手職員と一対一で話しながら、これからのキャリアの見通しを一緒につくっています。',
+  },
+  {
+    where: '教室で',
+    text: '兵庫大学で、データとAIの授業を担当しています。教え方の芯は「引き出してから名づける」。先に手を動かしてもらい、気づいたことに後から名前をつけます。統計やグラフの感覚をつかむための教材アプリも、自分でつくっています。',
+  },
+  {
+    where: '地域で',
+    text: 'ゼミの学生と、商店街の軒先市場で来場者のデータを取ったり、高齢の方向けのスマホ教室を開いたりしています。',
+    link: { href: '/seminar/', label: 'みやざきゼミ' },
+  },
+];
+
+const topics = [
+  'AIを組織にどう入れるか',
+  '検索の24年から見えること',
+  'データにもとづく政策づくり',
+  '若手職員の育て方',
+  '偽情報とのつきあい方',
+  '授業でのAIの使い方',
+];
+
 // 1行 = 1項目。head が見出し、sub が補足、when が右端の年。
 type Item = { head: string; sub?: string; when?: string };
 type Section = { heading: string; note?: string; items: Item[] };
@@ -85,74 +110,110 @@ const sections: Section[] = [
 ---
 <Material title="about" description={`${site.name}（${site.affiliation}）のプロフィール。`}>
   <h1 class="am-page-title">about</h1>
+
   <div class="am-content about-lead">
     <p class="about-name">{site.name}<span class="about-name__en">{site.nameEn}</span></p>
-    <p class="about-aff">{site.affiliation}</p>
+    <p class="about-hook">ウェブを人の手で分類する仕事から、<br />はじめました。</p>
+    <div class="am-prose am-reading am-measure">
+      <p>1997年、ヤフーに入って最初の仕事は「サーファー」でした。ウェブサイトを一つずつ見て、カテゴリに分けていく。当時はまだ名前のなかった仕事です。そこから24年、検索の企画と、検索結果のよしあしを測って直す仕事を続けました。</p>
+      <p>そのあいだ、ずっと気になっている問いがあります。</p>
+    </div>
     <blockquote class="about-question">{site.question}</blockquote>
     <div class="am-prose am-reading am-measure">
-      <p>ヤフーで24年、ウェブ検索に携わりました。ウェブを人の手で分類する「サーファー」から始まり、検索プロダクトのマネージャー、約70名の検索品質部門の責任者を務めました。</p>
-      <p>2021年からは、自治体と大学に場所を移して同じ問いを追っています。自治体では補佐官として組織の内側に入り、大学ではデータとAIを使いこなす授業をつくっています。</p>
-      <p>専門は、組織づくり・人づくりと、技術の理解・導入を組み合わせた組織変革です。データを分析する専門家ではなく、技術が組織に根づくための人と仕組みを整える側に立っています。</p>
+      <p>検索で追いかけていたこの問いを、いまは役所と教室で追っています。データを分析する人というより、技術が根づくように人と仕組みを整える人です。</p>
     </div>
   </div>
+
+  <section class="am-content about-block">
+    <h2 class="about-h2">いま、やっていること</h2>
+    <div class="about-now">
+      {now.map((n) => (
+        <article class="am-card am-card--outlined about-now__card">
+          <h3 class="am-card__heading">{n.where}</h3>
+          <p class="about-now__text">{n.text}</p>
+          {n.link && <a class="am-btn am-btn--text about-now__link" href={n.link.href}>{n.link.label} →</a>}
+        </article>
+      ))}
+    </div>
+  </section>
 
   <figure class="am-content about-figure">
     <img src="/about-regional-dx.jpg" alt="地域のデータをもとに話し合う場" width="1024" height="768" loading="lazy" />
     <figcaption>地域DX</figcaption>
   </figure>
 
-  {sections.map((s) => (
-    <section class="about-sec">
-      <h2 class="am-list-header">{s.heading}</h2>
-      {s.note && <p class="about-note">{s.note}</p>}
-      <div class="am-list">
-        {s.items.map((it) => (
-          <div class="am-item">
-            <span class="am-item__body">
-              <span class="am-item__headline">{it.head}</span>
-              {it.sub && <span class="am-item__support">{it.sub}</span>}
-            </span>
-            {it.when && <span class="am-item__trailing about-when">{it.when}</span>}
-          </div>
-        ))}
-      </div>
-    </section>
-  ))}
+  <section class="am-content about-block">
+    <h2 class="about-h2">わりと得意なこと</h2>
+    <div class="am-prose am-reading am-measure">
+      <p>大まかな構造をつかんで、そこに合う人を当てはめること。自治体の補佐官には、何人も仲間を推薦してきました。いまはそれぞれの場所で活躍していて、一人ではとても届かなかったところまで手が回っています。</p>
+    </div>
+  </section>
 
-  <div class="am-content about-cta">
-    <p>研修・講演・ワークショップのご相談を受け付けています。</p>
-    <a class="am-btn am-btn--outlined" href="/contact/">ご相談はこちら</a>
-  </div>
+  <section class="am-content about-block">
+    <h2 class="about-h2">話せること</h2>
+    <div class="am-chips about-topics">
+      {topics.map((t) => <span class="am-chip">{t}</span>)}
+    </div>
+    <div class="about-cta">
+      <a class="am-btn am-btn--outlined" href="/contact/">研修・講演・ワークショップのご相談</a>
+    </div>
+  </section>
+
+  <details class="about-more">
+    <summary class="am-content">肩書きと経歴の一覧</summary>
+    {sections.map((s) => (
+      <section class="about-sec">
+        <h3 class="am-list-header">{s.heading}</h3>
+        {s.note && <p class="about-note">{s.note}</p>}
+        <div class="am-list">
+          {s.items.map((it) => (
+            <div class="am-item">
+              <span class="am-item__body">
+                <span class="am-item__headline">{it.head}</span>
+                {it.sub && <span class="am-item__support">{it.sub}</span>}
+              </span>
+              {it.when && <span class="am-item__trailing about-when">{it.when}</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </details>
 </Material>
 
 <style is:global>
-  /* 日本語を文節の途中で折り返さない（対応ブラウザのみ。非対応でも通常の折り返しになる） */
-  .site-main { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+  /* 日本語を文節の途中で折り返さない（対応ブラウザのみ） */
+  .site-main { word-break: auto-phrase; line-break: strict; text-wrap: pretty; --about-pad: var(--space-4); }
+  @media (min-width: 600px) { .site-main { --about-pad: var(--space-6); } }
   .about-lead p { margin: 0; }
-  .about-name { font-size: 28px; font-weight: 700; line-height: 1.4; }
-  .about-name__en { margin-left: var(--space-3); font-size: 16px; font-weight: 400; color: var(--on-surface-variant); }
-  .about-aff { margin-top: var(--space-1) !important; color: var(--on-surface-variant); }
-  .about-question {
-    margin: var(--space-6) 0;
-    padding: var(--space-3) var(--space-4);
-    border-left: 4px solid var(--primary);
-    background: var(--surface-container-low, transparent);
-    font-size: 18px; font-weight: 600; line-height: 1.7;
-    max-width: 40em;
-  }
+  .about-name { font-size: 15px; color: var(--on-surface-variant); }
+  .about-name__en { margin-left: var(--space-2); }
+  .about-hook { margin-top: var(--space-4) !important; font-size: clamp(24px, 4.4vw, 34px); font-weight: 700; line-height: 1.45; letter-spacing: 0.01em; }
+  .about-lead .am-prose { margin-top: var(--space-6); }
   .about-lead .am-prose p + p { margin-top: var(--space-3); }
-  .about-figure { margin: var(--space-6) 0 0; }
+  .about-question {
+    margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--primary); background: var(--surface-container-low, transparent);
+    font-size: 18px; font-weight: 600; line-height: 1.7; max-width: 36em;
+  }
+  .about-block { margin-top: var(--space-8) !important; }
+  .about-h2 { margin: 0 0 var(--space-4); font-size: 20px; font-weight: 700; }
+  .about-now { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 1000px; }
+  .about-now__card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5, 20px); }
+  .about-now__text { margin: 0; font-size: 15px; line-height: 1.8; color: var(--on-surface-variant); }
+  .about-now__link { align-self: flex-start; margin-top: auto; margin-left: calc(-1 * var(--space-3)); }
+  .about-figure { margin: var(--space-8) 0 0; }
   .about-figure img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: var(--radius-md); }
   .about-figure figcaption { margin-top: var(--space-2); font-size: 14px; color: var(--on-surface-variant); }
-  .about-sec { max-width: 800px; }
+  .about-topics .am-chip { cursor: default; }
+  .about-cta { margin-top: var(--space-6); }
+  .about-more { margin-top: var(--space-8); }
+  .about-more summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--on-surface-variant); padding-top: var(--space-2); padding-bottom: var(--space-2); }
+  .about-sec { max-width: 800px; margin-top: var(--space-4); }
+  .about-sec .am-list-header, .about-sec .am-item, .about-note { padding-left: var(--about-pad); padding-right: var(--about-pad); }
+  .about-sec .am-list-header { font-size: 15px; font-weight: 700; color: var(--on-surface); }
   .about-sec .am-item__body { min-width: 0; }
   .about-sec .am-item__headline, .about-sec .am-item__support { white-space: normal; overflow: visible; text-overflow: clip; }
-  .about-sec .am-list-header, .about-sec .am-item, .about-note { padding-left: var(--about-pad); padding-right: var(--about-pad); }
-  .site-main { --about-pad: var(--space-4); }
-  @media (min-width: 600px) { .site-main { --about-pad: var(--space-6); } }
-  .about-sec .am-list-header { font-size: 15px; font-weight: 700; color: var(--on-surface); }
   .about-note { margin: 0 0 var(--space-2); font-size: 14px; color: var(--on-surface-variant); }
   .about-when { white-space: nowrap; font-size: 14px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
-  .about-cta { margin-top: var(--space-8); }
-  .about-cta p { margin: 0 0 var(--space-3); }
 </style>
