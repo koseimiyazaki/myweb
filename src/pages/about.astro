@@ -4,10 +4,9 @@ import { site } from '../data/site';
 
 // タイムライン。本当に主なものだけ。big/unit が数字
 const timeline = [
-  { when: '1997', head: 'ヤフーに入社', big: 'No.36', cap: '36番目の社員として' },
-  { when: '1997〜2001', head: 'サーファー「パンダマン」', big: '100,000', unit: 'sites', cap: 'ウェブサイトを一つずつ見て、分類した' },
-  { when: '2004〜', head: '検索のプロダクトマネージャー', big: '5 billion', unit: 'pages', cap: 'YST Japan index' },
-  { when: '2021', head: '大学教員＆自治体CDO補佐官', big: '43', unit: 'students', cap: 'これまでのゼミ生' },
+  { when: '1997', head: 'ヤフーに入社、サーファー「パンダマン」', nums: [['No.36', ''], ['100,000', 'sites']] },
+  { when: '2004〜', head: '検索のプロダクトマネージャー', nums: [['40,000', 'servers'], ['5 billion', 'pages']] },
+  { when: '2021〜', head: '大学教員＆自治体CDO補佐官', nums: [['43', 'students'], ['3', 'cities']], cap: '神戸市・宝塚市・福山市' },
 ];
 
 // パンダマンとして書いた「今週のオススメ」から。quote は本人の原稿の一節、href は Internet Archive の当時のページ
@@ -167,8 +166,15 @@ const sections: Section[] = [
         <li class="about-tl__item">
           <span class="about-tl__when">{t.when}</span>
           <span class="about-tl__head">{t.head}</span>
-          <span class="about-tl__num"><span class="about-tl__big">{t.big}</span>{t.unit && <span class="about-tl__unit">{t.unit}</span>}</span>
-          <span class="about-tl__cap">{t.cap}</span>
+          <span class="about-tl__nums">
+            {t.nums.map(([big, unit], i) => (
+              <>
+                {i > 0 && <span class="about-tl__sep" aria-hidden="true">/</span>}
+                <span class="about-tl__num"><span class="about-tl__big">{big}</span>{unit && <span class="about-tl__unit">{unit}</span>}</span>
+              </>
+            ))}
+          </span>
+          {t.cap && <span class="about-tl__cap">{t.cap}</span>}
         </li>
       ))}
     </ol>
@@ -270,7 +276,10 @@ const sections: Section[] = [
   .about-tl__item::before { content: ''; position: absolute; left: -30px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface, #fff); border: 2px solid var(--primary); box-sizing: border-box; }
   .about-tl__when { font-size: 13px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
   .about-tl__head { font-size: 17px; font-weight: 700; line-height: 1.5; }
-  .about-tl__num { display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-2); }
+  .about-tl__nums { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-4); row-gap: var(--space-1); margin-top: var(--space-2); }
+  .about-tl__num { display: inline-flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+  @media (max-width: 599px) { .about-tl__big { font-size: 26px !important; } .about-tl__unit { font-size: 13px !important; } .about-tl__nums { column-gap: var(--space-2) !important; } .about-tl__num { gap: 4px !important; } .about-tl__sep { font-size: 20px !important; } }
+  .about-tl__sep { font-size: clamp(24px, 4vw, 32px); font-weight: 300; color: var(--outline-variant); }
   .about-tl__big { font-size: clamp(30px, 5vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
   .about-tl__unit { font-size: 15px; font-weight: 600; color: var(--on-surface-variant); }
   .about-tl__cap { font-size: 14px; color: var(--on-surface-variant); }
