@@ -8,16 +8,10 @@ const LIMITS = { name: 100, email: 200, org: 200, message: 4000 };
 // Turnstile の判定で受け付けるホスト名とアクション（本番に localhost は入れない）
 const ALLOWED_HOSTS = ['kosei.page'];
 const ACTION = 'contact';
-// 短いURL（kosei.page/a など）から、公開中のページへ転送する。行を足せば増やせる
-const SHORT = {
-  '/a': 'https://claude.ai/artifact/P5iLxcbM77n7tctkKgbLgN', // エージェントってなに？（高校ガイダンス用）
-};
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const to = SHORT[url.pathname.replace(/\/$/, '')];
-    if (to) return Response.redirect(to, 302);
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       return handleContact(request, env);

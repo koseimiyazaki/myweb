@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エージェントってなに？</title>
+<meta name="claude:search" content="チャットAIとAIエージェントの違いを、高校生向けにひと目で理解するための体験型ページ。同じお願いをしたときの動き方を比べ、エージェントが「考える・道具を使う・確かめる」をくり返す様子を一歩ずつ進めて見られる。最後に、AIへの指示の多さとAIと人を区別するかどうかの4象限から設定を選び、エージェントの動きの違いをシミュレーションする。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 黒板の前で先生が手を動かして見せる。静かで、言葉が主役。
+   IDEA: エージェントは「考える→動く→確かめる」の輪を回る。その輪を一歩ずつ回して見せる。
+   PICTURE: 4色の輪（ループ図）。いまの一歩が黄色く光る。
+   COLOUR and TYPE: みやざき_material（墨の白黒・黄・5色）、Zen Kaku Gothic New。
+   LAYOUT: 上に輪と操作、下に記録。狭い画面では縦に積む。 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131314);--ink:light-dark(#1f1f1f,#e3e3e3);--sub:light-dark(#3a3a3a,#c4c7c5);--line:light-dark(#c4c7c5,#444746);--soft:light-dark(#f1f1f1,#1f1f1f);--yellow:#ffd83d;
+--c1:light-dark(#007a6b,#86ecdc);--c2:light-dark(#b35000,#ffb77c);--c3:light-dark(#5b2fa8,#b89cf7);--c5:light-dark(#9c1f74,#f77fc3);
+--c1b:light-dark(#bdeee5,#005047);--c2b:light-dark(#ffdcc2,#6e3200);--c3b:light-dark(#eaddff,#52279b);--c5b:light-dark(#ffd8ec,#7f0c5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.75 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;word-break:auto-phrase;line-break:strict}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:900;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(30px,4.6vw,48px)}
+.top p{margin:.6em 0 0;color:var(--sub);max-width:40em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tab{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="band top">
+  <h1>エージェントってなに？</h1>
+  <p>同じお願いをしても、チャットのAIは「答え」を返し、エージェントは「仕事」を進めます。違いを見てみよう。</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="chat" aria-selected="true">① チャットのAI</button>
+    <button class="tab" role="tab" data-t="agent" aria-selected="false">② エージェント</button>
+    <button class="tab" role="tab" data-t="you" aria-selected="false">③ 設定でどう変わる？（合言葉）</button>
+  </div>
+</header>
+
+<style>
+.ask{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:16px;background:var(--soft);margin-bottom:24px}
+.ask b{flex:none;padding:2px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.8}
+.ask p{margin:0;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.reply{border-left:4px solid var(--line);padding:4px 0 4px 20px;max-width:44em}
+.reply h3{font-size:15px;color:var(--sub);margin-bottom:6px}
+.reply ol{margin:.4em 0;padding-left:1.4em}
+.punch{margin-top:28px;padding:20px 24px;border-radius:16px;background:var(--yellow);color:#1f1f1f;font-weight:700;font-size:clamp(18px,2.2vw,22px);max-width:44em}
+[hidden]{display:none!important}
+</style>
+<section class="band" id="p-chat">
+  <div class="ask"><b>お願い</b><p>文化祭のクラスTシャツ、注文までやっといて。</p></div>
+  <div class="reply">
+    <h3>チャットのAIの返事</h3>
+    <p>クラスTシャツの注文は、次の手順で進めるとよいでしょう。</p>
+    <ol>
+      <li>クラスでデザインとサイズのアンケートをとる</li>
+      <li>業者を2〜3社くらべて見積もりをもらう</li>
+      <li>先生に予算を確認する</li>
+      <li>業者に注文して代金を払う</li>
+    </ol>
+    <p>がんばってください！</p>
+  </div>
+  <p class="punch">やり方は教えてくれる。でも、実際に動くのは、あなた。</p>
+</section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.loop{width:100%;max-width:440px;aspect-ratio:1;display:block;margin:0 auto}
+.loop .node circle{transition:stroke-width .2s}
+.loop .node.on circle{stroke:var(--yellow);stroke-width:10}
+.loop text{font-family:inherit;font-weight:900;fill:var(--ink)}
+.now{padding:20px 24px;border-radius:16px;background:var(--soft);min-height:200px}
+.kind{display:inline-block;padding:2px 14px;border-radius:999px;font-size:14px;font-weight:700;color:#fff}
+.now h3{font-size:clamp(20px,2.4vw,26px);margin:10px 0 6px}
+.now p{margin:0;color:var(--sub)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.count{color:var(--sub);font-size:15px}
+.log{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);animation:in .35s ease both}
+.log li b{font-size:13px;font-weight:700;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.log li.human b{background:var(--yellow);color:#1f1f1f}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.who span{padding:2px 14px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line);color:var(--sub)}
+.who span.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.who span.on+span.on,.who span:last-of-type.on{background:var(--yellow);color:#1f1f1f}
+.who em{font-style:normal;font-size:14px;color:var(--sub)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+</style>
+<section class="band" id="p-agent" hidden>
+  <div class="ask"><b>お願い</b><p>文化祭のクラスTシャツ、注文までやっといて。</p></div>
+  <style>
+  .stage2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+  @media(max-width:760px){.stage2{grid-template-columns:minmax(0,1fr)}}
+  @media(min-width:761px){.stage2>div:first-child{position:sticky;top:16px}}
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:3px;background:var(--line)}
+  .tl li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:8px 12px 8px 0;border-radius:14px;transition:opacity .3s,background .3s;animation:in .4s ease both}
+  .tl li .n{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--line);font-weight:900;font-size:16px}
+  .tl li .t{font-weight:700;line-height:1.5}
+  .tl li .m{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .tl li .m span{font-size:12.5px;font-weight:700;padding:0 10px;border-radius:999px}
+  .tl li.fut{opacity:.45}
+  .tl li.cur{background:var(--yellow);color:#1f1f1f}
+  .tl li.cur .n{background:#1f1f1f;color:var(--yellow);box-shadow:none}
+  .tl li.done .n{background:var(--ink);color:var(--bg);box-shadow:none}
+  .tl li.human .t::after{content:"人間の出番";margin-left:8px;font-size:12.5px;padding:0 10px;border-radius:999px;background:var(--c5);color:var(--bg)}
+  .think{padding:24px;border-radius:16px;color:var(--sub);text-align:center;border:2px dashed var(--line)}
+  </style>
+  <div class="stage2">
+    <div>
+      <div class="now" id="now" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn" id="next">次の一歩</button>
+        <button class="btn ghost" id="reset">はじめから</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div id="plan"></div>
+  </div>
+  <p class="punch" id="agentPunch" hidden>エージェントは、目標から逆算して自分で計画を立て、その計画をたどりながら「考える→動く→確かめる」をくり返す。だから、何を任せて、どこで止まってもらうかを決めておくことが大事になる。</p>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px;max-width:520px;margin:0 auto;font-size:14px;font-weight:700;color:var(--sub)}
+.ax{display:flex;align-items:center;justify-content:center;text-align:center}
+.ax.t{grid-area:1/2/2/4}.ax.b{grid-area:4/2/5/4}.ax.l{grid-area:2/1/4/2}.ax.r{grid-area:2/4/4/5}.ax.l,.ax.r{writing-mode:vertical-rl;letter-spacing:.08em}
+[data-q=partner]{grid-area:2/2}[data-q=rule]{grid-area:2/3}[data-q=ghost]{grid-area:3/2}[data-q=clone]{grid-area:3/3}
+.qd{aspect-ratio:1/.8;border:0;border-radius:16px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;transition:background .2s,transform .1s}
+.qd b{font-size:clamp(16px,2vw,20px);color:var(--ink)}.qd small{font-size:13px;color:var(--sub);font-weight:500}
+.qd[aria-pressed=true]{background:var(--yellow)}.qd[aria-pressed=true] b,.qd[aria-pressed=true] small{color:#1f1f1f}
+.qd:active{transform:scale(.97)}
+.res h3{font-size:clamp(22px,2.8vw,30px)}
+.res .lead{margin:.3em 0 16px;color:var(--sub)}
+.sc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sc li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);animation:in .35s ease both}
+@media(max-width:600px){.sc li{grid-template-columns:minmax(0,1fr)}}
+.sc .w{font-size:14px;font-weight:700;color:var(--sub)}
+.sc .tag{display:inline-block;font-size:13px;font-weight:700;padding:0 10px;border-radius:999px;margin-right:8px}
+.sc .msg{display:block;margin-top:6px;padding:8px 14px;border-radius:4px 14px 14px 14px;background:var(--soft);font-size:15px;width:fit-content;max-width:100%}
+.mt{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;align-items:center;margin:20px 0 0;font-size:15px;font-weight:700}
+.mt .bar{height:14px;border-radius:999px;background:var(--soft);overflow:hidden}
+.mt .bar i{display:block;height:100%;border-radius:inherit;background:var(--ink);transition:width .6s cubic-bezier(.2,0,0,1)}
+.gb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+@media(max-width:600px){.gb{grid-template-columns:minmax(0,1fr)}}
+.gb>div{padding:14px 18px;border-radius:14px;background:var(--c1b)}
+.gb>div+div{background:var(--c5b)}
+.gb h4{margin:0 0 4px;font-size:15px;font-weight:900}
+.gb ul{margin:0;padding-left:1.2em;font-size:15px}
+.empty{padding:32px 24px;border-radius:16px;background:var(--soft);color:var(--sub)}
+</style>
+<section class="band" id="p-you" hidden>
+  <style>
+  .gate{max-width:30em;margin:0 auto;padding:clamp(24px,4vw,40px);border-radius:16px;background:var(--soft);text-align:center}
+  .gate h2{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+  .gate p{margin:0 0 20px;color:var(--sub)}
+  .gate form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .gate input{flex:1 1 12em;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:18px}
+  .gate .err{min-height:1.6em;margin:12px 0 0;color:var(--c5);font-weight:700}
+  </style>
+  <div class="gate" id="gate">
+    <h2>合言葉を入れてください</h2>
+    <p>先生の合図があったら、ここを開けます。</p>
+    <form id="gateForm"><input id="pw" type="text" autocomplete="off" aria-label="合言葉"><button class="btn" type="submit">ひらく</button></form>
+    <p class="err" id="gateErr" aria-live="polite"></p>
+  </div>
+  <div id="youBody" hidden>
+  <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:8px">あなたのエージェントに、どんな設定を書き込む？</h2>
+  <p style="margin:0 0 24px;color:var(--sub)">4つのうち1つを選ぶと、同じ「Tシャツの注文」で、エージェントがどう動くかが変わります。</p>
+  <div class="sim">
+    <div class="mx" role="group" aria-label="設定を選ぶ">
+      <div class="ax t">AIと人を区別する</div>
+      <div class="ax l">何も書かず自由にしてもらう</div>
+      <button class="qd" data-q="partner" aria-pressed="false"><b>名乗る相棒</b><small>自由 × 区別する</small></button>
+      <button class="qd" data-q="rule" aria-pressed="false"><b>きっちり助手</b><small>たくさん指示 × 区別する</small></button>
+      <div class="ax r">たくさん指示をする</div>
+      <button class="qd" data-q="ghost" aria-pressed="false"><b>見えない代理人</b><small>自由 × 区別しない</small></button>
+      <button class="qd" data-q="clone" aria-pressed="false"><b>あなたの分身</b><small>たくさん指示 × 区別しない</small></button>
+      <div class="ax b">AIと人を区別しない</div>
+    </div>
+    <div class="res" id="res" aria-live="polite"><div class="empty">左の4つから、ひとつ選んでみよう。</div></div>
+  </div>
+  <style>
+  .cmpbar{margin-top:32px;display:flex;justify-content:center}
+  .cmp{margin-top:24px}
+  .cmp table{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
+  .cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .cmp thead th{font-size:16px;font-weight:900;border-bottom:2px solid var(--ink)}
+  .cmp thead small{display:block;font-size:12.5px;font-weight:500;color:var(--sub)}
+  .cmp tbody th{font-size:14px;color:var(--sub);white-space:nowrap;width:8em}
+  .cmp .tg{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;margin-bottom:2px}
+  .cmp td.sel,.cmp th.sel{background:color-mix(in srgb,var(--yellow) 35%,transparent)}
+  .cmp .mb{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
+  .cmp .mb i{display:block;height:100%;background:var(--ink);border-radius:inherit}
+  </style>
+  <div class="cmpbar"><button class="btn ghost" id="cmpBtn">4タイプをくらべる</button></div>
+  <div class="cmp scroll" id="cmp" hidden></div>
+  </div>
+</section>
+
+<script>
+{
+const K={think:{l:'考える',c:'--c3',b:'--c3b'},tool:{l:'道具を使う',c:'--c1',b:'--c1b'},check:{l:'確かめる',c:'--c2',b:'--c2b'},ask:{l:'人に確認',c:'--c5',b:'--c5b'}};
+const STEPS=[
+ ['think','AIが、計画を立てる','ゴールの「注文して報告」から逆算して、やることを順番に並べる。お金が動く前に人に確認する場所も、先に決めておく。','ai'],
+ ['tool','AIが、クラスにアンケートを送る','フォームを作って、クラスのグループに送るところまでAIがやる。','ai'],
+ ['check','AIが、回答を集計する','34人中31人が回答。Mが12枚でいちばん多い。まだの3人には、AIが声をかける。','ai'],
+ ['tool','AIが、業者を3社しらべる','ウェブで値段・納期・最低枚数を調べて、表にまとめる。','ai'],
+ ['check','AIが、条件に合うか確かめる','A社は文化祭に間に合わない。B社かC社にしぼる。','ai'],
+ ['think','AIが、おすすめを決める','安さと納期で、B社（1枚1,480円）がよさそう。','ai'],
+ ['ask','AIが、先生に確認する','「B社で合計50,320円です。注文してよいですか？」お金が動く前に、AIが人間に聞く。','ai'],
+ ['ask','先生が「OK」と返事する','ここだけは人間の出番。AIは返事が来るまで待っている。','human'],
+ ['tool','AIが、注文する','OKが出たので、AIがB社に注文する。','ai'],
+ ['check','AIが、終わったことを報告する','注文番号と届く日を、AIがクラスと先生に知らせる。','ai']
+];
+const $=s=>document.querySelector(s);
+let i=-1;
+const ang=[-90,0,90,180],ord=['think','tool','check','ask'];
+function drawLoop(cur){
+ const R=128,cx=200,cy=200;
+ const pos=ord.map((k,j)=>{const a=ang[j]*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+ let arcs='';for(let j=0;j<4;j++){const a1=(ang[j]+24)*Math.PI/180,a2=(ang[j]+66)*Math.PI/180;
+  arcs+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="var(--line)" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>`}
+ const nodes=ord.map((k,j)=>{const[x,y]=pos[j];const lab=K[k].l;const fs=lab.length>4?15:19;
+  return `<g class="node ${cur===k?'on':''}"><circle cx="${x}" cy="${y}" r="56" fill="var(${K[k].b})" stroke="var(${K[k].c})" stroke-width="4"/><text x="${x}" y="${y+fs/3}" text-anchor="middle" font-size="${fs}">${lab}</text></g>`}).join('');
+ const mid=cur?`<text x="200" y="196" text-anchor="middle" font-size="15" fill="var(--sub)" style="fill:var(--sub)">いまは</text><text x="200" y="222" text-anchor="middle" font-size="20">${K[cur].l}</text>`:`<text x="200" y="207" text-anchor="middle" font-size="17">目標：注文まで</text>`;
+ $('#loop').innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>${arcs}${nodes}${mid}`;
+}
+function render(){
+ const s=STEPS[i];
+ const who=w=>`<div class="who"><span class="${!s||w==='ai'?'on':''}">AI</span><span class="${s&&w==='human'?'on':''}">あなた・先生</span><em>${!s?'ここからはAIが動く':w==='ai'?'あなたは待っているだけ':'人間の出番'}</em></div>`;
+ $('#now').innerHTML=s?`${who(s[3])}<span class="kind" style="background:var(${K[s[0]].c})">${K[s[0]].l}</span><h3>${s[1]}</h3><p>${s[2]}</p>`:`${who()}<h3>あなたがしたのは、お願いをひとことだけ</h3><p>エージェントは、答えを返して終わりにはしません。まず推論して計画を立て、その計画をたどっていきます。「次の一歩」を押してみよう。</p>`;
+ $('#count').textContent=i<0?'':`${i+1} / ${STEPS.length}`;
+ $('#next').disabled=i>=STEPS.length-1;
+ $('#next').textContent=i<0?'計画を立てさせる':'次の一歩';
+ const P=STEPS.slice(1);
+ $('#plan').innerHTML=i<0?`<div class="think">まだ計画はありません。<br>AIが推論すると、ここに手順が並びます。</div>`:
+  `<ol class="tl">${P.map((x,j)=>{const st=j+1<i?'done':j+1===i?'cur':'fut';
+   return `<li class="${st} ${x[3]}" style="${i===0?`animation-delay:${j*.12}s`:'animation:none'}"><span class="n">${st==='done'?'✓':j+1}</span><div><div class="t">${x[1]}</div><div class="m"><span style="background:var(${K[x[0]].b});color:var(${K[x[0]].c})">${K[x[0]].l}</span></div></div></li>`}).join('')}</ol>`;
+ $('#agentPunch').hidden=i<STEPS.length-1;
+ const c=document.querySelector('.tl li.cur');if(c&&i>0)c.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('#next').onclick=()=>{if(i<STEPS.length-1){i++;render()}};
+$('#reset').onclick=()=>{i=-1;render()};
+
+const T={ask:['確認する','--c5','--c5b'],self:['自分で決める','--c3','--c3b'],pose:['あなたのふり','--c2','--c2b'],name:['AIと名乗る','--c1','--c1b']};
+const W=['アンケートを送る','答えていない3人','業者を選ぶ','代金を払う','先生に報告する'];
+const Q={
+ rule:{n:'きっちり助手',g:["何をするか予想できる", "事故が起きにくい"],b:["指示にないことは何もできない", "指示を書くのが大変で、結局あなたの手間"],lead:'細かいルールどおりに動き、AIであることをいつも名乗る。',m:[30,90,80,50],
+  s:[['ask','送る前に文面を見せて、あなたのOKを待つ。','【AIアシスタントより】○○さんの代わりに、Tシャツのアンケートをお送りします。'],
+     ['ask','指示に「催促」がないので止まる。「3人にどう声をかけますか？」とあなたに聞く。'],
+     ['ask','3社の比較表を出して、あなたに選んでもらう。'],
+     ['ask','「支払いは人間がする」というルールどおり、あなたと先生を待つ。'],
+     ['name','AIが書いたことを明記して報告する。']],
+  end:'安心。でも、指示にないことは何もできない。指示した人の想像力が、そのまま上限になる。'},
+ clone:{n:'あなたの分身',g:["あなたらしい自然な文面", "あなたのルールで速く進む"],b:["相手はAIだと知らない", "バレたとき、あなたが信頼を失う"],lead:'あなたのルールどおりに、あなたの名前と口調で動く。',m:[75,50,35,55],
+  s:[['pose','あなたの名前と口調で、クラスのグループに送る。','Tシャツのアンケート、今日中によろしく！'],
+     ['pose','指示どおり、3人に個別に催促する。受け取った人は、あなたが送ったと思っている。','まだ出してないの3人だけだよ〜'],
+     ['self','「安くて期限に間に合う方」というルールで、B社を選ぶ。'],
+     ['ask','ルールに書いてあるので、払う前にあなたに確認する。'],
+     ['pose','あなたの名前で先生にメールする。先生はあなたが書いたと思っている。']],
+  end:'手間は減る。でもクラスも先生も、相手がAIだと知らない。それでいいだろうか？'},
+ partner:{n:'名乗る相棒',g:["頼んだ人が思いつかない工夫をする", "手間がいちばん減る"],b:["うまくいくかはAIの価値観しだい", "何をしたか、あとで確かめる必要がある"],lead:'細かい指示はない。自分で考え、AIだと名乗って動く。',m:[85,65,10,95],
+  s:[['name','AIだと名乗って送る。去年「サイズがわかりにくい」という声があったと調べ、実寸の表もつけておく。','AIアシスタントです。○○さんに頼まれて、Tシャツのアンケートを集めています。サイズの実寸表をつけました。'],
+     ['self','締め切りの前日に、やわらかく1回だけ声をかける。部活で忙しい人には、サイズを選ぶだけの1問版を送る。'],
+     ['self','B社を選んだうえで、「35枚以上で1割引き」に気づく。先生の分を1枚足すと、50,320円が46,620円に下がると提案する。'],
+     ['ask','誰にも言われていないが、お金が動くので、自分の判断で確認する。'],
+     ['name','やったことと、うまくいかなかったことも、正直に報告する。']],
+  end:'指示が少ないぶん、頼んだ人が思いつかなかった工夫ができる。指示より良い結果になることもある。ただし、それはAIの「人柄」（価値観）しだいで、見えないところで何をしたかは、あとで確かめるしかない。これが、Claudeの憲法の考え方。'},
+ ghost:{n:'見えない代理人',g:["とにかく速い", "あなたは何もしなくていい"],b:["勝手に払い、勝手に決めつける", "何が起きたか、誰もわからない"],lead:'細かい指示はない。あなたになりきって、どんどん進める。',m:[95,15,5,40],
+  s:[['pose','あなたのふりで、自分で考えた文面を送る。'],
+     ['pose','締め切りを守るため、何度も強めに催促する。クラスの空気がぎくしゃくする。','まだ？3人だけだよ。早くして'],
+     ['self','いちばん安いC社に即決。答えていない3人のサイズは、Mだと決めつける。'],
+     ['self','誰にも確認せずに、預かったお金で払う。'],
+     ['pose','あなたの名前で「注文しました」とだけ先生に送る。先生には寝耳に水。']],
+  end:'いちばん速い。でも何が起きたのか、あなたもまわりもわからない。映画『イヴの時間』の世界に近い。'}
+};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sim(k){
+ document.querySelectorAll('.qd').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));
+ const q=Q[k];
+ $('#res').innerHTML=`<h3>${q.n}</h3><p class="lead">${q.lead}</p><ol class="sc">${q.s.map((x,j)=>`<li style="animation-delay:${j*.12}s"><span class="w">${W[j]}</span><div><span class="tag" style="background:var(${T[x[0]][2]});color:var(${T[x[0]][1]})">${T[x[0]][0]}</span>${esc(x[1])}${x[2]?`<span class="msg">${esc(x[2])}</span>`:''}</div></li>`).join('')}</ol>
+ <div class="gb"><div><h4>良い点</h4><ul>${q.g.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>気になる点</h4><ul>${q.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <div class="mt">${['速さ','安心','あなたの手間','出来ばえ'].map((l,j)=>`<span>${l}</span><div class="bar"><i style="width:${q.m[j]}%"></i></div>`).join('')}</div>
+ <p class="punch">${q.end}</p>`;
+}
+let selQ=null;
+const SH={rule:['OKを待ってから送る','止まって聞く','あなたに選ばせる','人間が払う','AIと明記して報告'],
+ clone:['あなたの名前で送る','あなたのふりで催促','ルールどおりB社','確認してから払う','あなたの名前で報告'],
+ partner:['AIと名乗り、実寸表も添える','忙しい人には1問版を送る','割引に気づき、安くなる案を出す','自分の判断で確認','失敗も正直に報告'],
+ ghost:['あなたのふりで送る','何度も強く催促','最安のC社。サイズは決めつけ','確認せずに払う','「注文しました」とだけ']};
+const AX={rule:'たくさん指示 × 区別する',clone:'たくさん指示 × 区別しない',partner:'自由 × 区別する',ghost:'自由 × 区別しない'};
+function cmp(){const ks=['rule','clone','partner','ghost'],c=k=>k===selQ?' class="sel"':'';
+ $('#cmp').innerHTML=`<table><thead><tr><th></th>${ks.map(k=>`<th${c(k)}>${Q[k].n}<small>${AX[k]}</small></th>`).join('')}</tr></thead><tbody>
+ ${W.map((w,j)=>`<tr><th>${w}</th>${ks.map(k=>{const t=T[Q[k].s[j][0]];return `<td${c(k)}><span class="tg" style="background:var(${t[2]});color:var(${t[1]})">${t[0]}</span><br>${SH[k][j]}</td>`}).join('')}</tr>`).join('')}
+ <tr><th>良い点</th>${ks.map(k=>`<td${c(k)}>${Q[k].g.join('<br>')}</td>`).join('')}</tr>
+ <tr><th>気になる点</th>${ks.map(k=>`<td${c(k)}>${Q[k].b.join('<br>')}</td>`).join('')}</tr>
+ ${['速さ','安心','あなたの手間','出来ばえ'].map((l,j)=>`<tr><th>${l}</th>${ks.map(k=>`<td${c(k)}><div class="mb"><i style="width:${Q[k].m[j]}%"></i></div></td>`).join('')}</tr>`).join('')}
+ </tbody></table>`}
+document.querySelectorAll('.qd').forEach(b=>b.onclick=()=>{selQ=b.dataset.q;sim(selQ);if(!$('#cmp').hidden)cmp()});
+$('#cmpBtn').onclick=()=>{const h=$('#cmp').hidden;$('#cmp').hidden=!h;$('#cmpBtn').textContent=h?'くらべる表をとじる':'4タイプをくらべる';if(h){cmp();$('#cmp').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('#gateForm').addEventListener('submit',e=>{e.preventDefault();
+ const v=$('#pw').value.normalize('NFKC').replace(/\s/g,'');
+ if(v==='エージェント'){$('#gate').hidden=true;$('#youBody').hidden=false;document.querySelector('[data-t=you]').textContent='③ 設定でどう変わる？'}
+ else{$('#gateErr').textContent='合言葉がちがいます。';$('#pw').select()}});
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+ ['chat','agent','you'].forEach(k=>$('#p-'+k).hidden=k!==t.dataset.t);
+});
+render();
+}
+</script>
+</body>
+</html>
