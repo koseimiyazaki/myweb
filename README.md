@@ -12,7 +12,7 @@
 | `src/layouts/Base.astro` | みやざきゼミのページの枠。デザインはみやざきゼミの基準 |
 | `src/styles/material/` | Artifact Material の tokens.css（tokens.json から生成）と bundle.css |
 | `src/styles/global.css` | みやざきゼミのデザイン基準 |
-| `worker/index.js` | 問い合わせフォームの受付（/api/contact） |
+| `worker/index.js` | 問い合わせフォームの受付（/api/contact）。/ysearch 以下は Worker「ysearch」（リポジトリ ysearch）に渡す |
 | `wrangler.jsonc` | Cloudflareの設定 |
 
 ## noteの最新記事

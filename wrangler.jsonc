@@ -9,6 +9,8 @@
   // 独自ドメイン。Cloudflareで購入したドメインなので、DNSと証明書は自動で設定される
   "routes": [{ "pattern": "kosei.page", "custom_domain": true }],
   // 問い合わせの通知先。Email Routing で認証済みのアドレスにだけ送れる
-  "send_email": [{ "name": "CONTACT", "destination_address": "kosei.page@gmail.com" }]
+  "send_email": [{ "name": "CONTACT", "destination_address": "kosei.page@gmail.com" }],
+  // kosei.page/ysearch 以下を、別の Worker「ysearch」（リポジトリ ysearch）に渡す。先に ysearch を公開しておくこと
+  "services": [{ "binding": "YSEARCH", "service": "ysearch" }]
   // Turnstile の秘密鍵は Cloudflare の管理画面で、変数名 TURNSTILE_SECRET のシークレットとして登録する（リポジトリには置かない）
 }

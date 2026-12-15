@@ -12,6 +12,10 @@ const ACTION = 'contact';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // /ysearch 以下は別リポジトリ（ysearch）の Worker が配信する。サービスバインディングで渡す
+    if (url.pathname === '/ysearch' || url.pathname.startsWith('/ysearch/')) {
+      return env.YSEARCH.fetch(request);
+    }
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       return handleContact(request, env);
